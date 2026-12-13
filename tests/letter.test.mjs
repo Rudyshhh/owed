@@ -1,0 +1,10 @@
+import test from "node:test"; import assert from "node:assert/strict"; import { readFileSync } from "node:fs";
+import { Airports } from "../docs/js/airports.js"; import { assess } from "../docs/js/assess.js"; import { letter } from "../docs/js/letter.js";
+const airports = new Airports(JSON.parse(readFileSync(new URL("../docs/data/airports.json", import.meta.url), "utf8")));
+const write = (o, law) => { const r = assess({ cause: "crew", ...o }, airports); return letter(r, law || r.best); };
+test("somebody who flew asks for the money, not for a refund", () => { const t = write({ from: "DEL", to: "LHR", carrier: "uk", event: "delay", lateHours: 5 }); assert.match(t, /£520/); assert.match(t, /arrived 5 hours late/); assert.doesNotMatch(t, /refund/i); });
+test("somebody who gave up a delayed trip asks for the refund, not the money", () => { const t = write({ from: "CDG", to: "JFK", carrier: "eu", event: "delay", lateHours: 6, travelled: false }, "eu"); assert.match(t, /A full refund of my ticket/); assert.match(t, /I gave up the trip/); assert.doesNotMatch(t, /€/); });
+test("a cancelled trip not taken: refund and compensation together", () => { const t = write({ from: "CDG", to: "FRA", carrier: "eu", event: "cancelled", noticeGiven: "1-7", travelled: false }); assert.match(t, /€250/); assert.match(t, /full refund/); assert.match(t, /I choose the refund/); });
+test("a replacement taken: no refund asked", () => assert.doesNotMatch(write({ from: "CDG", to: "FRA", carrier: "eu", event: "cancelled", noticeGiven: "1-7", travelled: true, lateHours: 5 }), /refund/i));
+test("Canada pays something to those who give up a long delay", () => assert.match(write({ from: "YYZ", to: "YVR", carrier: "ca", event: "delay", lateHours: 4, travelled: false }), /CA\$400/));
+test("half hours read well", () => assert.match(write({ from: "CDG", to: "FRA", carrier: "eu", event: "delay", lateHours: 3.5 }), /3 hours 30 minutes late/));
