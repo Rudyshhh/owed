@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "owed",
+      "front_man": "claims_clerk",
+      "aliases": [
+        "owed",
+        "claims_clerk"
+      ],
+      "url": "owed"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
