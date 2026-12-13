@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Owed: what the airline owes you</title>
+<meta name="description" content="Flight late, cancelled or overbooked? See what the law says you are owed in the EU, UK, India, the US and Canada, and get the claim letter.">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="./">Owed</a>
+  <nav aria-label="On this page"><a href="#claim">The form</a><a href="#ask">Ask the clerk</a><a href="#builders">For builders</a></nav>
+</header>
+<main>
+  <section class="intro">
+    <h1>Your flight went wrong. Send them the&nbsp;bill.</h1>
+    <p>Say what happened. You get the sum the law sets, the rule it comes from, and a letter to send. The form works in this page alone and sends nothing.</p>
+  </section>
+
+  <form id="claim" class="slip" novalidate>
+    <fieldset class="route">
+      <legend>The journey</legend>
+      <div class="field combo"><label for="from">From</label><input id="from" name="from" autocomplete="off" placeholder="City or code" aria-describedby="from-note" required><p id="from-note" class="note"></p></div>
+      <span class="plane" aria-hidden="true"></span>
+      <div class="field combo"><label for="to">To, where the booking ended</label><input id="to" name="to" autocomplete="off" placeholder="City or code" aria-describedby="to-note" required><p id="to-note" class="note"></p></div>
+      <p class="km" id="km" aria-live="polite"></p>
+    </fieldset>
+    <fieldset>
+      <legend>What happened</legend>
+      <div class="choices" id="events"></div>
+    </fieldset>
+    <div class="pair">
+      <div class="field"><label for="carrier">Who flew the plane</label><select id="carrier" name="carrier"></select></div>
+      <div class="field" data-for="delay cancelled denied"><label for="cause">The reason they gave</label><select id="cause" name="cause"></select></div>
+    </div>
+    <div class="extra" id="extra"></div>
+    <p class="error" id="form-error" role="alert"></p>
+    <button class="go" type="submit">Work it out</button>
+  </form>
+
+  <section id="result" class="result" aria-live="polite" hidden></section>
+
+  <section id="ask" class="ask" aria-labelledby="ask-heading">
+    <h2 id="ask-heading">Rather just tell somebody?</h2>
+    <p>Say it in your own words. The clerk shows you what it understood, and fills in the form once you agree. Its sums come from the same rules as the form, never from memory.</p>
+    <p class="note">The clerk runs on an AI provider you choose, with your own key. Your messages and the answers on the form go to that provider. The name, email and booking code in your letter do not.</p>
+    <p id="assistant-status" role="status">Connecting the clerk. If this message stays, it could not load. The form above works without it.</p>
+    <div id="agent-app"><div data-ns-slot="header"></div><div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div><div data-ns-slot="settings"></div></div>
+  </section>
+
+  <section id="builders" class="builders">
+    <h2>Any agent may ask</h2>
+    <p>This site publishes its agent as plain data. A travel site, an airline or a personal assistant can put a passenger’s question to it by address, and it answers from the same rules you see here.</p>
+    <dl id="addresses"></dl>
+  </section>
+</main>
+<footer>
+  <p>Owed explains the rules. It is not a law firm, and a court or regulator may see your case differently. Every sum links to its source. <span id="checked"></span></p>
+  <p>Airport data from OurAirports (public domain). Open source, Apache 2.0.</p>
+</footer>
+<script type="module" src="js/page.js"></script>
+<script type="module" src="site.js"></script>
+</body>
+</html>

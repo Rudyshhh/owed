@@ -1,0 +1,83 @@
+{
+  "brand": "Owed: the claims clerk",
+  "networks": [
+    {
+      "name": "owed",
+      "front_man": "claims_clerk",
+      "hocon": "./owed.network.json",
+      "description": "Tell me what went wrong with your flight, and I will tell you what the law says the airline owes you.",
+      "tags": [
+        "agentified-website",
+        "air-passenger-rights",
+        "consumer-law"
+      ],
+      "sample_queries": [
+        "My flight from Delhi to London landed five hours late because of a fault with the plane. It was a British airline.",
+        "Would I get anything if it had been the weather?",
+        "IndiGo cancelled my Delhi to Mumbai flight at the airport. What do they owe me?",
+        "United bumped me off a flight from New York to Los Angeles and I got in three hours late.",
+        "Rewrite the letter under India's rules instead.",
+        "Send the claim to the airline and chase them for me."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "owed",
+    "front_man": "claims_clerk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#16243f"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "owed",
+        "front_man": "claims_clerk",
+        "aliases": [
+          "owed",
+          "claims_clerk"
+        ],
+        "url": "owed"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "find_airports",
+      "check_claim",
+      "read_page",
+      "fill_in_claim",
+      "choose_law_for_letter"
+    ]
+  }
+}
